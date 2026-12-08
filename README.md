@@ -73,6 +73,24 @@ python3 similar.py --codes sh.601398 sh.601939 sh.601288
 
 用 Klang 本地日 K 找同涨同跌的 2–3 只股票，看相关、同向率、幅度和先后，见 [`08-同涨同跌股票配对/README.md`](08-同涨同跌股票配对/README.md)。
 
+```bash
+cd ../09-获取分时线数据
+python3 tdx_minute.py 600000                  # 当日分时
+python3 tdx_minute.py 600000 --date 20261204  # 历史分时
+python3 plot_minute.py 600000                 # 画分时图
+```
+
+直接连通达信行情主站（7709 端口）取分时线，纯标准库、不用 pytdx。当日和历史两个命令号字段不一样，见 [`09-获取分时线数据/README.md`](09-获取分时线数据/README.md)。
+
+```bash
+cd ../10-获取tick数据
+python3 tdx_tick.py 600000                     # 当日分笔
+python3 tdx_tick.py 600000 --date 20261204     # 历史分笔
+python3 plot_tick.py 600000 --date 20261204    # 画图
+```
+
+分笔是 3 秒聚合快照，不是逐笔撮合。当日 `0x0FC5` 和历史 `0x0FB5` 字段差一个，翻页是倒序的，见 [`10-获取tick数据/README.md`](10-获取tick数据/README.md)。
+
 # 安装依赖库
 
 pip3 install -r requirements.txt
